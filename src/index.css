@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+:root{
+    --primary-bg: #171717;
+    --secondary-bg: #f8f8f8;
+    --primary-text: #f8f8f8;
+    --secondary-text: #171717;
+}
+
+body{
+    background: var(--primary-bg);
+    color: var(--primary-text);
+}
