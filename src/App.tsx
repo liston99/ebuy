@@ -1,13 +1,17 @@
 import Header from "./components/Header";
 import ProductCard from "./components/ProductCard"
-import { useState } from "react";
+import { products } from "./data/products";
 
 function App(){
-  const [quantity , setQuantity] = useState<number>(1);
 
   return(<>
     <Header />
-    <ProductCard quantity={quantity} setQuantity={setQuantity}/>
+    <div className="w-full flex gap-8 p-10 flex-wrap justify-center items-center">
+    {products.map((item, index)=>{
+      return <ProductCard key={index} image={item.image} name={item.name} price={item.price} desc={item.desc} />
+    })}
+    </div>
+      
   </>)
 }
 

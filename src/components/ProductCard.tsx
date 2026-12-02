@@ -1,23 +1,28 @@
-import type { ProductCardProps } from "../types/component";
 import Counter from "./Counter";
 import Button from "./Button";
-import { products } from "../data/products"
 
-function ProductCard({ quantity, setQuantity }: ProductCardProps) {
+type productCardProps = {
+  image?: string
+  name: string
+  price: number
+  desc: string
+}
+
+function ProductCard({image,name, price, desc}:productCardProps) {
   return (
-    <div className="border border-stone-700 w-60 h-80 m-10 rounded-lg flex overflow-hidden flex-col">
+    <div className="border border-stone-700 w-50 max-h-70 rounded-lg flex overflow-hidden flex-col">
       <div className="mb-1 w-full h-40 rounded-b-2xl bg-stone-700 flex justify-center items-center overflow-hidden">
-        <img src={products[0].image}/>
+        <img src={image} />
       </div>
       <div className="px-3 py-2">
         <div className="flex justify-between mb-1">
-          <p className="text-lg font-medium">{products[0].name}</p>
-          <p className="text-lg font-medium">${products[0].price}</p>
+          <p className="text-md font-medium line-clamp-1">{name}</p>
+          <p className="text-md font-medium">${price}</p>
         </div>
-        <p className="text-stone-400 text-sm text-pretty">
-          Lorem ipsum dolor sit amet this adipisicing elit. Minus, voluptate!
+        <p className="text-stone-400 text-sm text-pretty line-clamp-1">
+          {desc}
         </p>
-        <Counter quantity={quantity} setQuantity={setQuantity} width="90%" />
+        <Counter />
         <Button width="100%">Add to cart</Button>
       </div>
     </div>

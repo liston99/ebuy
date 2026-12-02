@@ -1,9 +1,116 @@
-import type { Product } from "../types/product.ts";
-import headphoneImage from "../assets/headphone.jpg"
+type Product = {
+    readonly id: number,
+    image?:  string,
+    name: string,
+    price: number,
+    desc: string
+}
+
 
 export const products: Product[] = [
-  { id: 1, image: headphoneImage, name: "Headphone Pro", price: 23 },
-  { id: 2, name: "Test", price: 23 },
+  {
+    id: 1,
+    image: "/assets/headphone.jpg",
+    name: "Headphone Pro",
+    price: 129,
+    desc: "Premium over-ear wireless headphones featuring active noise cancellation, rich audio, and all-day comfort.",
+  },
+  {
+    id: 2,
+    image: "/assets/speaker.jpg",
+    name: "SoundWave Mini",
+    price: 78,
+    desc: "Compact Bluetooth speaker delivering clear sound, deep bass, and portable wireless playback.",
+  },
+  {
+    id: 3,
+    image: "/assets/camera.jpg",
+    name: "PixelShot X1",
+    price: 99,
+    desc: "Compact digital camera with high-resolution imaging, intuitive controls, and versatile shooting modes.",
+  },
+  {
+    id: 4,
+    image: "/assets/earbuds.jpg",
+    name: "AirBeat Pro",
+    price: 149,
+    desc: "True wireless earbuds with immersive stereo sound, a compact charging case, and a comfortable fit.",
+  },
+  {
+    id: 5,
+    image: "/assets/ram.jpg",
+    name: "Vortex DDR5 RAM",
+    price: 89,
+    desc: "High-speed DDR5 desktop memory designed for smooth multitasking, faster performance, and demanding applications.",
+  },
+  {
+    id: 6,
+    image: "/assets/motherboard.jpg",
+    name: "CoreBoard X570",
+    price: 159,
+    desc: "Performance-focused motherboard with multiple expansion slots, advanced connectivity, and reliable power delivery.",
+  },
+  {
+    id: 7,
+    image: "/assets/powerbank.jpg",
+    name: "PowerMax 20000",
+    price: 59,
+    desc: "High-capacity 20,000mAh power bank with fast charging support and multiple charging ports.",
+  },
+  {
+    id: 8,
+    image: "/assets/charger.jpg",
+    name: "VoltCharge 65W",
+    price: 39,
+    desc: "Compact 65W fast charger with USB-C connectivity, efficient power delivery, and built-in safety protection.",
+  },
+  {
+    id: 9,
+    image: "/assets/controller.jpg",
+    name: "GamePro Wireless",
+    price: 69,
+    desc: "Ergonomic wireless gaming controller with responsive buttons, precision joysticks, and comfortable grips.",
+  },
+  {
+    id: 10,
+    image: "/assets/graphicscard.jpg",
+    name: "GeForce RTX Vision",
+    price: 499,
+    desc: "High-performance graphics card built for demanding games, detailed visuals, and GPU-intensive creative workloads.",
+  },
+  {
+    id: 11,
+    image: "/assets/projector.jpg",
+    name: "CinemaBeam Mini",
+    price: 189,
+    desc: "Portable mini projector designed for big-screen entertainment, home movie nights, and convenient setup.",
+  },
+  {
+    id: 12,
+    image: "/assets/smartwatch.jpg",
+    name: "PulseWatch Pro",
+    price: 129,
+    desc: "Modern smartwatch featuring activity tracking, smartphone notifications, and a vibrant touchscreen display.",
+  },
+  {
+    id: 13,
+    image: "/assets/webcam.jpg",
+    name: "ClearView HD",
+    price: 49,
+    desc: "HD webcam with sharp video quality, an integrated microphone, and easy plug-and-play connectivity.",
+  },
+  {
+    id: 14,
+    image: "/assets/wirelesscharger.jpg",
+    name: "QiCharge Pad",
+    price: 35,
+    desc: "Minimal wireless charging pad offering convenient cable-free charging for compatible devices.",
+  },
+  {
+  id: 15,
+  image: "/assets/ssd.jpg",
+  name: "DataVault Portable SSD",
+  price: 89,
+  desc: "Compact external solid-state drive offering portable storage, fast file transfers, and convenient USB-C connectivity.",
+},
 ];
-
-

@@ -1,17 +1,34 @@
 import { Minus, Plus } from "lucide-react/icons";
-import type { CounterProps } from "../types/component";
+import { useState } from "react";
 
-function Counter({ quantity, setQuantity, width }: CounterProps) {
+function Counter() {
+  const [quantity, setQuantity] = useState<number>(1);
+  
   return (
-      <div className="mt-5 flex gap-2">
-        <button onClick={()=> setQuantity((prev)=> prev <= 1 ? 1 : prev - 1)} className="px-1 bg-stone-400 rounded cursor-pointer">
-          <Minus size={18} />
-        </button>
-        <p style={{width: width}} className="text-center text-lg font-medium bg-stone-700 rounded-md">{quantity}</p>
-        <button onClick={()=>setQuantity(quantity + 1)} className="px-1 bg-stone-400 rounded cursor-pointer">
-          <Plus size={18} />
-        </button>
-      </div>
+    <div className="mt-5 flex gap-2">
+      <button
+        onClick={() => {
+          setQuantity((prev) => {
+            if (prev <= 1) return 1;
+            return prev - 1;
+          });
+        }}
+        className="px-1 bg-amber-600 rounded cursor-pointer hover:bg-amber-700"
+      >
+        <Minus size={18} />
+      </button>
+      <p className="text-center text-lg font-medium bg-stone-700 rounded-md w-full">
+        {quantity}
+      </p>
+      <button
+        onClick={() => {
+          setQuantity((prev) => prev + 1);
+        }}
+        className="px-1 bg-amber-600 rounded cursor-pointer hover:bg-amber-700"
+      >
+        <Plus size={18} />
+      </button>
+    </div>
   );
 }
 
