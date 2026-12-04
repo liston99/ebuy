@@ -108,9 +108,9 @@ export const products: Product[] = [
   },
   {
   id: 15,
-  image: "/assets/ssd.jpg",
-  name: "DataVault Portable SSD",
+  image: "/assets/keyboard.jpg",
+  name: "KeyBoard Mini",
   price: 89,
-  desc: "Compact external solid-state drive offering portable storage, fast file transfers, and convenient USB-C connectivity.",
+  desc: "Compact keyboard featuring a space-saving layout, comfortable keys, and a clean minimalist design.",
 },
 ];
