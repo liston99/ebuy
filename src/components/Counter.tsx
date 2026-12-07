@@ -1,8 +1,12 @@
 import { Minus, Plus } from "lucide-react/icons";
-import { useState } from "react";
 
-function Counter() {
-  const [quantity, setQuantity] = useState<number>(1);
+type counterProps = {
+  quantity: number
+  setQuantity:  React.Dispatch<React.SetStateAction<number>>
+}
+
+
+function Counter({quantity, setQuantity}:counterProps) {
   
   return (
     <div className="mt-5 flex gap-2">

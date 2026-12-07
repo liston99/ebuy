@@ -1,4 +1,5 @@
 import {ShoppingCart} from 'lucide-react/icons';
+import { Link } from 'react-router';
 
 function Header() {
 
@@ -8,7 +9,9 @@ function Header() {
         <h1 className="text-2xl">EBUY</h1>
       </div>
       <nav className="flex text-lg absolute bottom-4 right-15">
-        <a href="#Cart"><ShoppingCart color="white" size={20} /></a>
+        <Link to="/cart">
+        <ShoppingCart color="white" size={20} />
+        </Link>
       </nav>
     </header>
   );

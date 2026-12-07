@@ -1,18 +1,29 @@
 import Counter from "./Counter";
 import Button from "./Button";
+import { useState } from "react";
+import type { Product } from "../types/Product";
 
 type productCardProps = {
-  image?: string
-  name: string
-  price: number
-  desc: string
-}
+  image?: string;
+  name: string;
+  price: number;
+  desc: string;
+  addToCart: (product: Product) => void;
+};
 
-function ProductCard({image,name, price, desc}:productCardProps) {
+function ProductCard({
+  image,
+  name,
+  price,
+  desc,
+  addToCart,
+}: productCardProps) {
+  const [quantity, setQuantity] = useState<number>(1);
+
   return (
     <div className="border border-stone-700 w-50 max-h-70 rounded-lg flex overflow-hidden flex-col">
       <div className="mb-1 w-full h-40 rounded-b-2xl bg-stone-700 flex justify-center items-center overflow-hidden">
-        <img src={image} />
+        <img className="w-full h-full object-cover" src={image} />
       </div>
       <div className="px-3 py-2">
         <div className="flex justify-between mb-1">
@@ -22,8 +33,15 @@ function ProductCard({image,name, price, desc}:productCardProps) {
         <p className="text-stone-400 text-sm text-pretty line-clamp-1">
           {desc}
         </p>
-        <Counter />
-        <Button width="100%">Add to cart</Button>
+        <Counter quantity={quantity} setQuantity={setQuantity} />
+        <Button
+          width="100%"
+          onClick={() => {
+            addToCart({ image, name, price, desc, quantity });
+          }}
+        >
+          Add to cart
+        </Button>
       </div>
     </div>
   );

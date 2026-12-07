@@ -1,18 +1,28 @@
-import Header from "./components/Header";
-import ProductCard from "./components/ProductCard"
-import { products } from "./data/products";
+import Home from "./pages/Home";
+import Cart from "./pages/Cart";
+import { BrowserRouter, Routes, Route } from "react-router";
+import { useState } from "react";
+import type { Product } from "./types/Product"
 
-function App(){
+function App() {
+  const [products, setProducts] = useState<Product[]>([]);
 
-  return(<>
-    <Header />
-    <div className="w-full flex gap-8 p-10 flex-wrap justify-center items-center">
-    {products.map((item, index)=>{
-      return <ProductCard key={index} image={item.image} name={item.name} price={item.price} desc={item.desc} />
-    })}
-    </div>
-      
-  </>)
+  const addToCart = (product:Product) => {
+   setProducts(prev => [...prev, product]);
+
+  }
+
+  
+  return (
+    <>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Home addToCart={addToCart}/>} />
+          <Route path="/cart" element={<Cart products={products} />} />
+        </Routes>
+      </BrowserRouter>
+    </>
+  );
 }
 
 export default App;
