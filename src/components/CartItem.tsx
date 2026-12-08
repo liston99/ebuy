@@ -1,0 +1,27 @@
+type cartItemProps = {
+    image: string
+    name:string 
+    price: number
+    desc: string
+    quantity: number
+}
+
+function CartItem({image, name, price, desc, quantity}:cartItemProps){
+    return(
+        <div className="bg-zinc-900 rounded p-4 flex gap-2">
+            <div className="w-[20%] h-[10%] bg-zinc-500 rounded overflow-hidden">
+                <img src={image} alt={name} />
+            </div>
+            <div className="w-[60%]">
+                <p className="text-2xl">{name}</p>
+                <p className="text-zinc-400 text-sm line-clamp-2">{desc}</p>
+            </div>
+            <div className="w-[20%] flex flex-col items-end">
+                <p className="text-2xl">${price}</p>
+                <p className="text-xl"><span className="text-sm mr-1">QTY.</span>{quantity}</p>
+            </div>
+        </div>
+    );
+}
+
+export default CartItem;
