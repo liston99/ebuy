@@ -4,6 +4,7 @@ import { BrowserRouter, Routes, Route } from "react-router";
 import type { Product } from "./types/Product";
 
 function App() {
+
   const addToCart = (product: Product) => {
     const cart: Product[] = JSON.parse(
       localStorage.getItem("CART_ITEM") || "[]",

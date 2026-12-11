@@ -1,22 +1,17 @@
 import { Minus, Plus } from "lucide-react/icons";
 
 type counterProps = {
+  productQuantity: (action: "increase" | "decrease") => void;
   quantity: number
-  setQuantity:  React.Dispatch<React.SetStateAction<number>>
 }
 
 
-function Counter({quantity, setQuantity}:counterProps) {
+function Counter({productQuantity, quantity}:counterProps) {
   
   return (
     <div className="mt-5 flex gap-2">
       <button
-        onClick={() => {
-          setQuantity((prev) => {
-            if (prev <= 1) return 1;
-            return prev - 1;
-          });
-        }}
+        onClick={() => {productQuantity("decrease")}}
         className="px-1 bg-amber-600 rounded cursor-pointer hover:bg-amber-700"
       >
         <Minus size={18} />
@@ -25,9 +20,7 @@ function Counter({quantity, setQuantity}:counterProps) {
         {quantity}
       </p>
       <button
-        onClick={() => {
-          setQuantity((prev) => prev + 1);
-        }}
+        onClick={() => {productQuantity("increase")}}
         className="px-1 bg-amber-600 rounded cursor-pointer hover:bg-amber-700"
       >
         <Plus size={18} />

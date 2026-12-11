@@ -7,7 +7,7 @@ type ProductProps = {
   addToCart: (product: Product) => void;
 };
 
-function Home({ addToCart }: ProductProps) {
+function Home({ addToCart}: ProductProps) {
   return (
     <>
       <Header />
