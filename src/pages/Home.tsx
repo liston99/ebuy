@@ -16,6 +16,7 @@ function Home({ addToCart }: ProductProps) {
           return (
             <ProductCard
               key={index}
+              id={item.id}
               image={item.image}
               name={item.name}
               price={item.price}

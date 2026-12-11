@@ -7,6 +7,7 @@ type cartItemProps = {
 }
 
 function CartItem({image, name, price, desc, quantity}:cartItemProps){
+
     return(
         <div className="bg-zinc-900 rounded p-4 flex gap-2">
             <div className="w-[20%] h-[10%] bg-zinc-500 rounded overflow-hidden">

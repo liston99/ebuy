@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { Product } from "../types/Product";
 
 type productCardProps = {
+  id: number
   image?: string;
   name: string;
   price: number;
@@ -12,6 +13,7 @@ type productCardProps = {
 };
 
 function ProductCard({
+  id,
   image,
   name,
   price,
@@ -37,7 +39,7 @@ function ProductCard({
         <Button
           width="100%"
           onClick={() => {
-            addToCart({ image, name, price, desc, quantity });
+            addToCart({id, image, name, price, desc, quantity });
           }}
         >
           Add to cart
