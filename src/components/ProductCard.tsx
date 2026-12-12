@@ -1,7 +1,7 @@
 import Counter from "./Counter";
 import Button from "./Button";
-import { useState } from "react";
 import type { Product } from "../types/Product";
+import { useCounter } from "../hooks/useCounter";
 
 type productCardProps = {
   id: number;
@@ -20,18 +20,8 @@ function ProductCard({
   desc,
   addToCart,
 }: productCardProps) {
-  const [quantity, setQuantity] = useState<number>(1);
-
-  const productQuantity = (action: "increase" | "decrease") => {
-    if (action === "decrease") {
-      setQuantity((prev) => {
-        if (prev <= 1) return 1;
-        return prev - 1;
-      });
-    } else {
-      setQuantity((prev) => prev + 1);
-    }
-  };
+  
+  const {count, increment, decrement} = useCounter();
 
   return (
     <div className="border border-stone-700 w-50 max-h-70 rounded-lg flex overflow-hidden flex-col">
@@ -46,11 +36,11 @@ function ProductCard({
         <p className="text-stone-400 text-sm text-pretty line-clamp-1">
           {desc}
         </p>
-        <Counter productQuantity={productQuantity} quantity={quantity} />
+        <Counter count={count} increment={increment} decrement={decrement} />
         <Button
           width="100%"
           onClick={() => {
-            addToCart({ id, image, name, price, desc, quantity });
+            addToCart({ id, image, name, price, desc, quantity:count });
           }}
         >
           Add to cart

@@ -1,3 +1,7 @@
+import { useCounter } from "../hooks/useCounter";
+import Counter from "./Counter";
+
+
 type cartItemProps = {
     image: string
     name:string 
@@ -7,6 +11,7 @@ type cartItemProps = {
 }
 
 function CartItem({image, name, price, desc, quantity}:cartItemProps){
+    const {count, increment, decrement} = useCounter(quantity)
 
     return(
         <div className="flex flex-col bg-zinc-900 rounded p-4">
@@ -17,12 +22,12 @@ function CartItem({image, name, price, desc, quantity}:cartItemProps){
             <div className="w-[60%]">
                 <p className="text-2xl">{name}</p>
                 <p className="text-zinc-400 text-sm line-clamp-2">{desc}</p>
+            <Counter count={count} increment={increment} decrement={decrement} />
             </div>
             <div className="w-[20%] flex flex-col items-end">
                 <p className="text-2xl">${price}</p>
-                <p className="text-xl"><span className="text-sm mr-1">QTY.</span>{quantity}</p>
+                <p className="text-xl"><span className="text-sm mr-1">QTY.</span>{count}</p>
             </div>
-            
         </div>
         </div>
     );
