@@ -26,7 +26,7 @@ function ProductCard({
   return (
     <div className="border border-stone-700 w-50 max-h-70 rounded-lg flex overflow-hidden flex-col">
       <div className="mb-1 w-full h-40 rounded-b-2xl bg-stone-700 flex justify-center items-center overflow-hidden">
-        <img className="w-full h-full object-cover" src={image} />
+        <img loading="lazy" className="w-full h-full object-cover" src={image} />
       </div>
       <div className="px-3 py-2">
         <div className="flex justify-between mb-1">
