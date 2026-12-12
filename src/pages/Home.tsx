@@ -5,12 +5,13 @@ import type { Product } from "../types/Product";
 
 type ProductProps = {
   addToCart: (product: Product) => void;
+  cartLength: number;
 };
 
-function Home({ addToCart}: ProductProps) {
+function Home({ addToCart, cartLength }: ProductProps) {
   return (
     <>
-      <Header />
+      <Header cartLength={cartLength} />
       <div className="w-full flex gap-8 p-10 flex-wrap justify-center items-center">
         {products.map((item, index) => {
           return (

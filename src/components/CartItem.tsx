@@ -12,6 +12,11 @@ type cartItemProps = {
 
 function CartItem({image, name, price, desc, quantity}:cartItemProps){
     const {count, increment, decrement} = useCounter(quantity)
+    const formatPrice = new Intl.NumberFormat('en-US',{
+        style: 'currency',
+        currency: 'USD'
+    })
+    const finalPrice = price * count;
 
     return(
         <div className="flex flex-col bg-zinc-900 rounded p-4">
@@ -25,7 +30,7 @@ function CartItem({image, name, price, desc, quantity}:cartItemProps){
             <Counter count={count} increment={increment} decrement={decrement} />
             </div>
             <div className="w-[20%] flex flex-col items-end">
-                <p className="text-2xl">${price}</p>
+                <p className="text-2xl">{formatPrice.format(finalPrice)}</p>
                 <p className="text-xl"><span className="text-sm mr-1">QTY.</span>{count}</p>
             </div>
         </div>
