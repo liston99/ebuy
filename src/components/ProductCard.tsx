@@ -20,31 +20,33 @@ function ProductCard({
   desc,
   addToCart,
 }: productCardProps) {
-  
-  const {count, increment, decrement} = useCounter();
+  const {count } = useCounter();
 
   return (
-    <div className="border border-stone-700 w-50 max-h-70 rounded-lg flex overflow-hidden flex-col">
-      <div className="mb-1 w-full h-40 rounded-b-2xl bg-stone-700 flex justify-center items-center overflow-hidden">
-        <img loading="lazy" className="w-full h-full object-cover" src={image} />
+    <div className="min-h-[250px] rounded-sm grid sm:grid-cols-12 gap-2">
+      <div className="sm:col-span-4 bg-zinc-600 overflow-hidden rounded-sm">
+        <img className="h-full w-full object-cover" src={image} alt="" />
       </div>
-      <div className="px-3 py-2">
-        <div className="flex justify-between mb-1">
-          <p className="text-md font-medium line-clamp-1">{name}</p>
-          <p className="text-md font-medium">${price}</p>
-        </div>
-        <p className="text-stone-400 text-sm text-pretty line-clamp-1">
-          {desc}
+      <div className="sm:col-span-8 bg-zinc-600 p-2 overflow-wrap">
+        <h1 className="font-bold text-3xl">{name}</h1>
+        <p className="leading-tight">{desc}</p>
+        <p className="text-3xl font-bold">
+          {price}{" "}
+          <span className="text-xl line-through decoration-red-500 decoration-2">
+            $299
+          </span>
         </p>
-        <Counter count={count} increment={increment} decrement={decrement} />
-        <Button
-          width="100%"
-          onClick={() => {
-            addToCart({ id, image, name, price, desc, quantity:count });
-          }}
-        >
-          Add to cart
-        </Button>
+        <div className="flex gap-2">
+          <Button width="50%">Buy Now</Button>
+          <Button
+            width="50%"
+            onClick={() => {
+              addToCart({ id, image, name, price, desc, quantity: count });
+            }}
+          >
+            Add to cart
+          </Button>
+        </div>
       </div>
     </div>
   );

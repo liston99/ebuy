@@ -1,7 +1,7 @@
 type ButtonProps = {
   children: string,
   width: string,
-  onClick: () => void 
+  onClick?: () => void 
 };
 
 
