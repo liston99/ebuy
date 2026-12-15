@@ -66,7 +66,7 @@ export const products: Product[] = [
   },
   {
     id: 9,
-    image: "/assets/controller.jpg",
+    image: "/assets/controller.webp",
     name: "GamePro Wireless",
     price: 69,
     desc: "Ergonomic wireless gaming controller with responsive buttons, precision joysticks, and comfortable grips.",
