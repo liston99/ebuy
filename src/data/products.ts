@@ -1,11 +1,13 @@
 type Product = {
-    readonly id: number,
-    image?:  string,
-    name: string,
-    price: number,
-    desc: string
-}
-
+  readonly id: number;
+  image?: string;
+  name: string;
+  price: number;
+  discountPrice: number;
+  rating: number;
+  reviews: number;
+  desc: string;
+};
 
 export const products: Product[] = [
   {
@@ -13,6 +15,9 @@ export const products: Product[] = [
     image: "/assets/headphone.webp",
     name: "Headphone Pro",
     price: 129,
+    discountPrice: 99,
+    rating: 4.8,
+    reviews: 342,
     desc: "Premium over-ear wireless headphones featuring active noise cancellation, rich audio, and all-day comfort.",
   },
   {
@@ -20,6 +25,9 @@ export const products: Product[] = [
     image: "/assets/speaker.webp",
     name: "SoundWave Mini",
     price: 78,
+    discountPrice: 65,
+    rating: 3.6,
+    reviews: 221,
     desc: "Compact Bluetooth speaker delivering clear sound, deep bass, and portable wireless playback.",
   },
   {
@@ -27,6 +35,9 @@ export const products: Product[] = [
     image: "/assets/camera.webp",
     name: "PixelShot X1",
     price: 99,
+    discountPrice: 79,
+    rating: 2.9,
+    reviews: 86,
     desc: "Compact digital camera with high-resolution imaging, intuitive controls, and versatile shooting modes.",
   },
   {
@@ -34,6 +45,9 @@ export const products: Product[] = [
     image: "/assets/earbuds.webp",
     name: "AirBeat Pro",
     price: 149,
+    discountPrice: 119,
+    rating: 4.9,
+    reviews: 812,
     desc: "True wireless earbuds with immersive stereo sound, a compact charging case, and a comfortable fit.",
   },
   {
@@ -41,6 +55,9 @@ export const products: Product[] = [
     image: "/assets/ram.webp",
     name: "Vortex DDR5 RAM",
     price: 89,
+    discountPrice: 74,
+    rating: 3.2,
+    reviews: 178,
     desc: "High-speed DDR5 desktop memory designed for smooth multitasking, faster performance, and demanding applications.",
   },
   {
@@ -48,6 +65,9 @@ export const products: Product[] = [
     image: "/assets/motherboard.webp",
     name: "CoreBoard X570",
     price: 159,
+    discountPrice: 139,
+    rating: 4.1,
+    reviews: 194,
     desc: "Performance-focused motherboard with multiple expansion slots, advanced connectivity, and reliable power delivery.",
   },
   {
@@ -55,6 +75,9 @@ export const products: Product[] = [
     image: "/assets/powerbank.webp",
     name: "PowerMax 20000",
     price: 59,
+    discountPrice: 45,
+    rating: 3.7,
+    reviews: 421,
     desc: "High-capacity 20,000mAh power bank with fast charging support and multiple charging ports.",
   },
   {
@@ -62,6 +85,9 @@ export const products: Product[] = [
     image: "/assets/charger.webp",
     name: "VoltCharge 65W",
     price: 39,
+    discountPrice: 29,
+    rating: 2.8,
+    reviews: 56,
     desc: "Compact 65W fast charger with USB-C connectivity, efficient power delivery, and built-in safety protection.",
   },
   {
@@ -69,6 +95,9 @@ export const products: Product[] = [
     image: "/assets/controller.webp",
     name: "GamePro Wireless",
     price: 69,
+    discountPrice: 55,
+    rating: 4.5,
+    reviews: 367,
     desc: "Ergonomic wireless gaming controller with responsive buttons, precision joysticks, and comfortable grips.",
   },
   {
@@ -76,6 +105,9 @@ export const products: Product[] = [
     image: "/assets/graphicscard.webp",
     name: "GeForce RTX Vision",
     price: 499,
+    discountPrice: 449,
+    rating: 4.7,
+    reviews: 923,
     desc: "High-performance graphics card built for demanding games, detailed visuals, and GPU-intensive creative workloads.",
   },
   {
@@ -83,6 +115,9 @@ export const products: Product[] = [
     image: "/assets/projector.webp",
     name: "CinemaBeam Mini",
     price: 189,
+    discountPrice: 159,
+    rating: 3.4,
+    reviews: 113,
     desc: "Portable mini projector designed for big-screen entertainment, home movie nights, and convenient setup.",
   },
   {
@@ -90,6 +125,9 @@ export const products: Product[] = [
     image: "/assets/smartwatch.webp",
     name: "PulseWatch Pro",
     price: 129,
+    discountPrice: 109,
+    rating: 4.6,
+    reviews: 489,
     desc: "Modern smartwatch featuring activity tracking, smartphone notifications, and a vibrant touchscreen display.",
   },
   {
@@ -97,6 +135,9 @@ export const products: Product[] = [
     image: "/assets/webcam.webp",
     name: "ClearView HD",
     price: 49,
+    discountPrice: 39,
+    rating: 3.1,
+    reviews: 208,
     desc: "HD webcam with sharp video quality, an integrated microphone, and easy plug-and-play connectivity.",
   },
   {
@@ -104,13 +145,19 @@ export const products: Product[] = [
     image: "/assets/wirelesscharger.webp",
     name: "QiCharge Pad",
     price: 35,
+    discountPrice: 27,
+    rating: 4.0,
+    reviews: 315,
     desc: "Minimal wireless charging pad offering convenient cable-free charging for compatible devices.",
   },
   {
-  id: 15,
-  image: "/assets/keyboard.webp",
-  name: "KeyBoard Mini",
-  price: 89,
-  desc: "Compact keyboard featuring a space-saving layout, comfortable keys, and a clean minimalist design.",
-},
+    id: 15,
+    image: "/assets/keyboard.webp",
+    name: "KeyBoard Mini",
+    price: 89,
+    discountPrice: 75,
+    rating: 3.8,
+    reviews: 267,
+    desc: "Compact keyboard featuring a space-saving layout, comfortable keys, and a clean minimalist design.",
+  },
 ];

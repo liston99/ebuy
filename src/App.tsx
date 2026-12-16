@@ -3,45 +3,35 @@ import Cart from "./pages/Cart";
 import { BrowserRouter, Routes, Route } from "react-router";
 import type { Product } from "./types/Product";
 import { useState } from "react";
+import { getCart, addItemToCart } from "./utils/cartStorage";
+import Header from "./components/Header";
+import Sidebar from "./components/Sidebar";
 
 function App() {
-  const [cartLength, setCartLength] = useState(
-    () => JSON.parse(localStorage.getItem("CART_ITEM") || "[]").length,
-  );
+  const [cartLength, setCartLength] = useState(() => getCart().length);
 
   const addToCart = (product: Product) => {
-    const cart: Product[] = JSON.parse(
-      localStorage.getItem("CART_ITEM") || "[]",
-    );
-
-    const itemExist = cart.find((item) => item.id === product.id);
-
-    if (!itemExist) {
-      cart.push(product);
-    } else {
-      itemExist.quantity += product.quantity;
-    }
-
-    console.log(cart);
-
-    localStorage.setItem("CART_ITEM", JSON.stringify(cart));
+    const cart = addItemToCart(product);
     setCartLength(cart.length);
     console.log("Item added to cart!");
   };
 
   return (
     <>
+      <Header />
       <BrowserRouter>
-        <Routes>
-          <Route
-            path="/"
-            element={<Home addToCart={addToCart} cartLength={cartLength} />}
-          />
-          <Route
-            path="/cart"
-            element={<Cart setCartLength={setCartLength} />}
-          />
-        </Routes>
+        <div className="p-2 m-10 flex gap-2 items-start">
+          <Sidebar />
+          <div className="flex-1">
+            <Routes>
+              <Route path="/" element={<Home addToCart={addToCart} />} />
+              <Route
+                path="/cart"
+                element={<Cart setCartLength={setCartLength} />}
+              />
+            </Routes>
+          </div>
+        </div>
       </BrowserRouter>
     </>
   );

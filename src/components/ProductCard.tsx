@@ -2,13 +2,17 @@ import Button from "./Button";
 import type { Product } from "../types/Product";
 import { useCounter } from "../hooks/useCounter";
 import { Star } from "lucide-react";
+import { formatPrice } from "../utils/formatPrice";
 
 type productCardProps = {
   id: number;
   image?: string;
   name: string;
   price: number;
+  discountPrice: number;
   desc: string;
+  rating: number
+  reviews: number
   addToCart: (product: Product) => void;
 };
 
@@ -17,7 +21,10 @@ function ProductCard({
   image,
   name,
   price,
+  discountPrice,
   desc,
+  rating,
+  reviews,
   addToCart,
 }: productCardProps) {
   const { count } = useCounter();
@@ -36,12 +43,12 @@ function ProductCard({
           <p className="text-sm text-zinc-400 mb-1">{desc}</p>
           <p className="text-sm text-zinc-500 flex items-center gap-1">
             <Star size={16} fill="currentColor" className="text-yellow-400" />{" "}
-            <span>4.1 stars (400)</span>
+            <span>{rating} stars ({reviews})</span>
           </p>
           <p className="text-2xl flex items-baseline gap-2 leading-loose">
-            {price}
-            <span className="text-lg line-through decoration-0 decoration-red-500">
-              $349
+            {formatPrice(discountPrice)}
+            <span className="text-lg line-through decoration-1 decoration-red-500">
+              {formatPrice(price)}
             </span>
           </p>
           <div className="flex gap-2 items-baseline mt-3">
